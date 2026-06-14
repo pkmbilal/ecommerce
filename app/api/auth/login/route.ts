@@ -27,21 +27,21 @@ export async function POST(request: Request) {
   if (!rateLimit.allowed) {
     return rateLimitedRedirect({
       request,
-      path: "/login",
+      path: getAuthRedirectPath("/login", next),
       result: rateLimit,
     });
   }
 
   if (!getSupabasePublicEnv()) {
-    return NextResponse.redirect(new URL("/login?error=setup", request.url), {
-      status: 303,
-    });
+    return redirectWithError(
+      request,
+      getAuthRedirectPath("/login", next),
+      "setup",
+    );
   }
 
   if (!email || !password) {
-    return NextResponse.redirect(new URL("/login?error=1", request.url), {
-      status: 303,
-    });
+    return redirectWithError(request, getAuthRedirectPath("/login", next), "1");
   }
 
   const supabase = await createSupabaseAuthServerClient();
@@ -51,9 +51,7 @@ export async function POST(request: Request) {
   });
 
   if (error || !data.user) {
-    return NextResponse.redirect(new URL("/login?error=1", request.url), {
-      status: 303,
-    });
+    return redirectWithError(request, getAuthRedirectPath("/login", next), "1");
   }
 
   const profile = await getProfileForAuthenticatedUser(
@@ -71,4 +69,21 @@ function getText(formData: FormData, name: string) {
   const value = formData.get(name);
 
   return typeof value === "string" ? value.trim() : "";
+}
+
+function getAuthRedirectPath(path: string, next: string | undefined) {
+  if (!next) {
+    return path;
+  }
+
+  const params = new URLSearchParams({ next });
+
+  return `${path}?${params.toString()}`;
+}
+
+function redirectWithError(request: Request, path: string, error: string) {
+  const url = new URL(path, request.url);
+  url.searchParams.set("error", error);
+
+  return NextResponse.redirect(url, { status: 303 });
 }
