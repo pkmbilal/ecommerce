@@ -24,21 +24,25 @@ export async function POST(request: Request) {
   if (!rateLimit.allowed) {
     return rateLimitedRedirect({
       request,
-      path: "/login",
+      path: getAuthRedirectPath("/signup", next),
       result: rateLimit,
     });
   }
 
   if (!getSupabasePublicEnv()) {
-    return NextResponse.redirect(new URL("/login?error=setup", request.url), {
-      status: 303,
-    });
+    return redirectWithError(
+      request,
+      getAuthRedirectPath("/signup", next),
+      "setup",
+    );
   }
 
   if (!email || password.length < 6 || fullName.length < 2) {
-    return NextResponse.redirect(new URL("/login?error=signup", request.url), {
-      status: 303,
-    });
+    return redirectWithError(
+      request,
+      getAuthRedirectPath("/signup", next),
+      "signup",
+    );
   }
 
   const supabase = await createSupabaseAuthServerClient();
@@ -53,9 +57,11 @@ export async function POST(request: Request) {
   });
 
   if (error) {
-    return NextResponse.redirect(new URL("/login?error=signup", request.url), {
-      status: 303,
-    });
+    return redirectWithError(
+      request,
+      getAuthRedirectPath("/signup", next),
+      "signup",
+    );
   }
 
   const url = new URL("/login", request.url);
@@ -72,4 +78,21 @@ function getText(formData: FormData, name: string) {
   const value = formData.get(name);
 
   return typeof value === "string" ? value.trim() : "";
+}
+
+function getAuthRedirectPath(path: string, next: string | undefined) {
+  if (!next) {
+    return path;
+  }
+
+  const params = new URLSearchParams({ next });
+
+  return `${path}?${params.toString()}`;
+}
+
+function redirectWithError(request: Request, path: string, error: string) {
+  const url = new URL(path, request.url);
+  url.searchParams.set("error", error);
+
+  return NextResponse.redirect(url, { status: 303 });
 }

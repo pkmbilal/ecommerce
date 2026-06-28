@@ -46,6 +46,11 @@ export const rateLimitRules = {
     maxAttempts: 3,
     windowMs: 60 * 60_000,
   },
+  passwordReset: {
+    name: "auth-password-reset",
+    maxAttempts: 3,
+    windowMs: 60 * 60_000,
+  },
   checkout: {
     name: "checkout",
     maxAttempts: 3,
