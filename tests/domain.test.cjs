@@ -30,6 +30,11 @@ const {
   validateProductReviewForm,
 } = require("../lib/products/review-validation.ts");
 const {
+  buildStorefrontProductsHref,
+  normalizeStorefrontSearch,
+  parseStorefrontProductSort,
+} = require("../lib/products/storefront-filters.ts");
+const {
   checkRateLimit,
   resetRateLimitForTests,
 } = require("../lib/security/rate-limit.ts");
@@ -441,6 +446,36 @@ test("validates customer product review forms", () => {
     success: false,
     error: "Choose a rating from 1 to 5 stars.",
   });
+});
+
+test("normalizes storefront product search and sort inputs", () => {
+  assert.equal(normalizeStorefrontSearch("  luxury   watch  "), "luxury watch");
+  assert.equal(normalizeStorefrontSearch(" ".repeat(4)), "");
+  assert.equal(normalizeStorefrontSearch("a".repeat(120)).length, 80);
+  assert.equal(parseStorefrontProductSort("price_asc"), "price_asc");
+  assert.equal(parseStorefrontProductSort("unknown"), "newest");
+  assert.equal(parseStorefrontProductSort(undefined), "newest");
+});
+
+test("builds storefront product URLs with stable filter params", () => {
+  assert.equal(buildStorefrontProductsHref({}), "/products");
+  assert.equal(
+    buildStorefrontProductsHref({
+      category: "watches",
+      query: " luxury watch ",
+      sort: "price_desc",
+      page: 2,
+    }),
+    "/products?category=watches&q=luxury+watch&sort=price_desc&page=2",
+  );
+  assert.equal(
+    buildStorefrontProductsHref({
+      query: "perfume",
+      sort: "newest",
+      page: 1,
+    }),
+    "/products?q=perfume",
+  );
 });
 
 test("rate limiter blocks repeated requests per subject and client IP", () => {

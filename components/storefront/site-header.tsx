@@ -40,6 +40,8 @@ export async function SiteHeader() {
         </nav>
 
         <form
+          action="/products"
+          method="get"
           role="search"
           className="ml-auto hidden h-11 min-w-72 items-center gap-2 rounded-full border border-stone-200 bg-white/80 px-4 shadow-sm md:flex"
         >
@@ -57,13 +59,13 @@ export async function SiteHeader() {
         </form>
 
         <div className="ml-auto flex items-center gap-2 md:ml-0">
-          <button
-            type="button"
-            aria-label="Search"
+          <Link
+            href="/products"
+            aria-label="Search products"
             className="inline-flex size-10 items-center justify-center rounded-full border border-stone-300 bg-white/80 transition hover:border-zinc-950 md:hidden"
           >
             <Search aria-hidden="true" className="size-5" />
-          </button>
+          </Link>
           <CartNavButton />
           {profile ? (
             <AccountProfileMenu
