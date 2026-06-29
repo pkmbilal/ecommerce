@@ -9,6 +9,11 @@ import {
   type Product,
 } from "@/lib/storefront-data";
 import { resolveProductImageUrl } from "@/lib/media/images";
+import {
+  DEFAULT_STOREFRONT_PRODUCT_SORT,
+  normalizeStorefrontSearch,
+  type StorefrontProductSort,
+} from "@/lib/products/storefront-filters";
 import { getSupabasePublicEnv } from "@/lib/supabase/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -36,6 +41,8 @@ export type ProductListOptions = {
   offset?: number;
   categorySlug?: string;
   featuredOnly?: boolean;
+  query?: string;
+  sort?: StorefrontProductSort;
 };
 
 export type PaginatedProducts = {
@@ -75,6 +82,8 @@ export const getStorefrontProducts = cache(
   async (options: ProductListOptions = {}): Promise<PaginatedProducts> => {
     const limit = options.limit ?? DEFAULT_LIMIT;
     const offset = options.offset ?? 0;
+    const searchQuery = normalizeStorefrontSearch(options.query);
+    const sort = options.sort ?? DEFAULT_STOREFRONT_PRODUCT_SORT;
 
     if (!getSupabasePublicEnv()) {
       return getFallbackProducts(options);
@@ -86,13 +95,7 @@ export const getStorefrontProducts = cache(
       .select(getProductListSelect(Boolean(options.categorySlug)), {
         count: "exact",
       })
-      .eq("is_active", true)
-      .order("created_at", { ascending: true })
-      .order("position", {
-        referencedTable: "product_images",
-        ascending: true,
-      })
-      .range(offset, offset + limit - 1);
+      .eq("is_active", true);
 
     if (options.categorySlug) {
       query = query.eq("categories.slug", options.categorySlug);
@@ -101,6 +104,20 @@ export const getStorefrontProducts = cache(
     if (options.featuredOnly) {
       query = query.eq("is_featured", true);
     }
+
+    if (searchQuery) {
+      const term = escapeSearchTerm(searchQuery);
+      query = query.or(
+        `title_en.ilike.%${term}%,description_en.ilike.%${term}%,sku.ilike.%${term}%,slug.ilike.%${term}%`,
+      );
+    }
+
+    query = applyStorefrontSort(query, sort)
+      .order("position", {
+        referencedTable: "product_images",
+        ascending: true,
+      })
+      .range(offset, offset + limit - 1);
 
     const { data, error, count } = await query;
 
@@ -278,6 +295,8 @@ function getProductListSelect(filterByCategory: boolean) {
 function getFallbackProducts(options: ProductListOptions): PaginatedProducts {
   const limit = options.limit ?? DEFAULT_LIMIT;
   const offset = options.offset ?? 0;
+  const searchQuery = normalizeStorefrontSearch(options.query).toLowerCase();
+  const sort = options.sort ?? DEFAULT_STOREFRONT_PRODUCT_SORT;
   const filtered = fallbackProducts.filter((product) => {
     if (options.categorySlug && product.categorySlug !== options.categorySlug) {
       return false;
@@ -290,17 +309,78 @@ function getFallbackProducts(options: ProductListOptions): PaginatedProducts {
       return false;
     }
 
+    if (searchQuery && !matchesFallbackProductSearch(product, searchQuery)) {
+      return false;
+    }
+
     return true;
   });
-  const items = filtered.slice(offset, offset + limit);
+  const sorted = sortFallbackProducts(filtered, sort);
+  const items = sorted.slice(offset, offset + limit);
 
   return {
     items,
-    total: filtered.length,
+    total: sorted.length,
     limit,
     offset,
-    hasNextPage: offset + items.length < filtered.length,
+    hasNextPage: offset + items.length < sorted.length,
   };
+}
+
+function applyStorefrontSort(
+  query: ReturnType<ReturnType<typeof createSupabaseServerClient>["from"]>,
+  sort: StorefrontProductSort,
+) {
+  switch (sort) {
+    case "price_asc":
+      return query.order("price_halalas", { ascending: true });
+    case "price_desc":
+      return query.order("price_halalas", { ascending: false });
+    case "rating_desc":
+      return query
+        .order("rating", { ascending: false })
+        .order("review_count", { ascending: false });
+    case "newest":
+    default:
+      return query.order("created_at", { ascending: false });
+  }
+}
+
+function matchesFallbackProductSearch(product: Product, query: string) {
+  return [
+    product.id,
+    product.title,
+    product.category,
+    product.categorySlug,
+    product.badge,
+    product.imageAlt,
+  ].some((value) => value?.toLowerCase().includes(query));
+}
+
+function sortFallbackProducts(
+  products: Product[],
+  sort: StorefrontProductSort,
+) {
+  const sorted = products.slice();
+
+  switch (sort) {
+    case "price_asc":
+      return sorted.sort((first, second) => first.priceHalalas - second.priceHalalas);
+    case "price_desc":
+      return sorted.sort((first, second) => second.priceHalalas - first.priceHalalas);
+    case "rating_desc":
+      return sorted.sort(
+        (first, second) =>
+          second.rating - first.rating || second.reviews - first.reviews,
+      );
+    case "newest":
+    default:
+      return sorted;
+  }
+}
+
+function escapeSearchTerm(value: string) {
+  return value.replaceAll("\\", "\\\\").replaceAll("%", "\\%").replaceAll("_", "\\_").replaceAll(",", "\\,");
 }
 
 function mapProductRow(row: ProductWithImagesRow): CatalogProduct {
