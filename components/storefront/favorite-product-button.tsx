@@ -21,10 +21,10 @@ export function FavoriteProductButton({
         type="submit"
         aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
         aria-pressed={isFavorite}
-        className={`inline-flex items-center justify-center gap-2 rounded-full border font-bold transition ${
+        className={`inline-flex items-center justify-center gap-2 rounded-xl border font-bold transition ${
           isFavorite
             ? "border-rose-200 bg-rose-50 text-rose-700 shadow-sm"
-            : "border-stone-300 bg-white/90 text-zinc-700 shadow-sm hover:border-zinc-950 hover:text-zinc-950"
+            : "border-slate-200 bg-white/95 text-slate-700 shadow-sm hover:border-slate-950 hover:text-slate-950"
         } ${compact ? "size-10" : "h-12 px-5 text-sm"}`}
       >
         <Heart
