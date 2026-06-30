@@ -1,8 +1,9 @@
-import { Menu, PackageCheck, Search, UserRound } from "lucide-react";
+import { PackageCheck, Search, UserRound } from "lucide-react";
 import Link from "next/link";
 
 import { AccountProfileMenu } from "@/components/account/account-profile-menu";
 import { CartNavButton } from "@/components/cart/cart-nav-button";
+import { MobileStoreMenu } from "@/components/storefront/mobile-store-menu";
 import { getCurrentProfile } from "@/lib/admin/auth";
 import { navItems } from "@/lib/storefront-data";
 
@@ -10,7 +11,7 @@ export async function SiteHeader() {
   const profile = await getCurrentProfile();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-[900] border-b border-slate-200 bg-white/95 backdrop-blur-xl">
       <div className="bg-[#101820] px-4 py-2 text-xs font-bold tracking-wide text-white sm:text-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 text-center">
           <span className="inline-flex items-center gap-2">
@@ -20,13 +21,7 @@ export async function SiteHeader() {
         </div>
       </div>
       <div className="mx-auto flex min-h-20 max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <button
-          type="button"
-          aria-label="Open navigation"
-          className="inline-flex size-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 transition hover:border-slate-950 lg:hidden"
-        >
-          <Menu aria-hidden="true" className="size-5" />
-        </button>
+        <MobileStoreMenu navItems={navItems} />
 
         <Link href="/" className="grid shrink-0 leading-none text-slate-950">
           <span className="text-3xl font-black tracking-tight">SAHA</span>
