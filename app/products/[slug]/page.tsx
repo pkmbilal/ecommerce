@@ -199,8 +199,8 @@ export default async function ProductDetailPage({
                 />
                 <TrustCue
                   icon={<ShieldCheck aria-hidden="true" className="size-5 text-teal-700" />}
-                  title="Server-checked totals"
-                  text="Prices, VAT, and stock are validated before order creation."
+                  title="Clear checkout total"
+                  text="Review product, VAT, and delivery estimates before confirming."
                 />
               </div>
 

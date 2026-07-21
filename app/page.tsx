@@ -59,18 +59,18 @@ export default async function Home() {
               </nav>
             </aside>
 
-            <MotionReveal className="market-panel grid min-h-[430px] overflow-hidden lg:grid-cols-[minmax(0,1fr)_260px]">
-              <div className="relative min-h-[360px] overflow-hidden bg-slate-950 p-6 text-white sm:p-8">
+            <MotionReveal className="market-panel overflow-hidden">
+              <div className="relative flex min-h-[430px] overflow-hidden bg-slate-950 p-6 text-white sm:min-h-[520px] sm:p-8 lg:h-full">
                 <Image
                   src={heroImages.main}
                   alt="Premium fragrance hero product"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 46vw"
-                  className="object-cover opacity-55"
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover opacity-65"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/65 to-transparent" />
-                <div className="relative flex h-full max-w-xl flex-col justify-between">
+                <div className="relative flex min-h-[382px] max-w-xl flex-col justify-between sm:min-h-[456px]">
                   <div>
                     <p className="inline-flex items-center gap-2 rounded-xl bg-amber-300 px-3 py-2 text-xs font-black uppercase tracking-[0.14em] text-slate-950">
                       <BadgeCheck aria-hidden="true" className="size-4" />
@@ -81,7 +81,7 @@ export default async function Home() {
                     </h1>
                     <p className="mt-5 max-w-lg text-base font-semibold leading-7 text-white/78">
                       Discover fragrances, watches, and essentials with cash on
-                      delivery, server-checked totals, and category-first browsing.
+                      delivery, clear order totals, and category-first browsing.
                     </p>
                   </div>
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -100,21 +100,6 @@ export default async function Home() {
                     </Link>
                   </div>
                 </div>
-              </div>
-
-              <div className="grid border-t border-slate-200 bg-white lg:border-l lg:border-t-0">
-                {[
-                  ["COD", "Pay at delivery across KSA"],
-                  ["SAR", "Transparent product prices"],
-                  ["15%", "VAT-ready calculation layer"],
-                ].map(([value, label]) => (
-                  <div key={label} className="border-b border-slate-200 p-5 last:border-b-0">
-                    <p className="text-3xl font-black text-slate-950">{value}</p>
-                    <p className="mt-1 text-sm font-bold leading-5 text-slate-600">
-                      {label}
-                    </p>
-                  </div>
-                ))}
               </div>
             </MotionReveal>
 
@@ -276,7 +261,7 @@ export default async function Home() {
           <div className="store-shell grid gap-4 md:grid-cols-3">
             {[
               [Truck, "COD across KSA", "Cash on delivery for Saudi shoppers."],
-              [ShieldCheck, "Server-checked totals", "Final totals are recalculated before order creation."],
+              [ShieldCheck, "Clear order totals", "Review product, VAT, and delivery estimates before confirming."],
               [Check, "Fast shopping paths", "Search, browse, add, and checkout with fewer steps."],
             ].map(([Icon, title, text]) => (
               <div key={title as string} className="rounded-2xl border border-white/10 p-5">
