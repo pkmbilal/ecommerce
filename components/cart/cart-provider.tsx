@@ -11,6 +11,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 
 import type { CartItemInput, CartSummary } from "@/lib/cart/types";
@@ -290,8 +291,8 @@ function CartDrawer() {
     return null;
   }
 
-  return (
-    <div className="fixed inset-0 z-50">
+  return createPortal(
+    <div className="fixed inset-0 z-[1100]">
       <button
         type="button"
         aria-label="Close cart"
@@ -300,7 +301,7 @@ function CartDrawer() {
       />
       <aside
         aria-label="Shopping cart"
-        className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+        className="absolute right-0 top-0 flex h-dvh w-full max-w-md flex-col bg-white shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
           <div>
@@ -444,7 +445,8 @@ function CartDrawer() {
           </Link>
         </div>
       </aside>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
