@@ -24,25 +24,25 @@ export function ProductCard({
   );
 
   return (
-    <article className="group flex h-full flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[1.35rem] bg-stone-100 shadow-[0_24px_60px_-44px_rgba(20,18,15,0.75)] ring-1 ring-stone-200/70">
+    <article className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_18px_45px_-40px_rgba(15,23,42,0.4)]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-slate-100">
         <Link href={`/products/${product.id}`} className="absolute inset-0">
           <Image
             src={product.imageUrl}
             alt={product.imageAlt}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover transition duration-700 group-hover:scale-[1.04]"
+            className="object-cover transition duration-500 group-hover:scale-[1.035]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/10 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/10 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
           <div className="absolute left-3 top-3 flex flex-wrap gap-2">
             {product.badge ? (
-              <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-black text-zinc-950 shadow-sm ring-1 ring-stone-200/80">
+              <span className="rounded-lg bg-white/95 px-2.5 py-1 text-xs font-black text-slate-950 shadow-sm ring-1 ring-slate-200/80">
                 {product.badge}
               </span>
             ) : null}
             {discount ? (
-              <span className="rounded-full bg-rose-700 px-3 py-1 text-xs font-black text-white shadow-sm">
+              <span className="rounded-lg bg-amber-300 px-2.5 py-1 text-xs font-black text-slate-950 shadow-sm">
                 -{discount}%
               </span>
             ) : null}
@@ -58,17 +58,17 @@ export function ProductCard({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 pt-4">
+      <div className="flex flex-1 flex-col gap-2 px-1 pb-1 pt-3">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-emerald-800">
+          <p className="text-[11px] font-black uppercase tracking-[0.14em] text-teal-700">
             {product.category}
           </p>
-          <h3 className="mt-1 min-h-12 text-base font-black leading-6 text-zinc-950 transition group-hover:text-emerald-800">
+          <h3 className="mt-1 min-h-10 text-sm font-black leading-5 text-slate-950 transition group-hover:text-teal-700 sm:text-base sm:leading-6">
             <Link href={`/products/${product.id}`}>{product.title}</Link>
           </h3>
         </div>
 
-        <div className="flex items-center gap-2 text-sm font-semibold text-zinc-600">
+        <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 sm:text-sm">
           <span className="flex items-center gap-0.5 text-amber-500" aria-label={`${product.rating} out of 5 stars`}>
             {Array.from({ length: 5 }, (_, index) => (
               <Star
@@ -89,11 +89,11 @@ export function ProductCard({
 
         <div className="mt-auto flex items-end justify-between gap-3">
           <div className="flex flex-wrap items-baseline gap-2">
-            <span className="text-xl font-black tracking-tight text-zinc-950">
+            <span className="text-lg font-black tracking-tight text-slate-950 sm:text-xl">
               {formatSar(product.priceHalalas)}
             </span>
             {product.compareAtPriceHalalas ? (
-              <span className="text-sm font-semibold text-zinc-400 line-through">
+              <span className="text-xs font-semibold text-slate-400 line-through sm:text-sm">
                 {formatSar(product.compareAtPriceHalalas)}
               </span>
             ) : null}

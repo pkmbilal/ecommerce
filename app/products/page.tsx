@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { ProductCard } from "@/components/storefront/product-card";
-import { SectionHeader } from "@/components/storefront/section-header";
 import { SiteHeader } from "@/components/storefront/site-header";
 import { getCurrentProfile } from "@/lib/admin/auth";
 import { getFavoriteProductSlugs } from "@/lib/customer/account";
@@ -82,224 +81,207 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   return (
     <>
       <SiteHeader />
-      <main className="bg-[#f8f5ef]">
-        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="rounded-[1.75rem] border border-stone-200 bg-white/65 p-5 shadow-[0_24px_70px_-54px_rgba(20,18,15,0.75)] sm:p-8">
-            <SectionHeader
-              kicker="Catalog"
-              title={getCatalogTitle({
-                categoryName: selectedCategory?.name,
-                query: searchQuery,
-              })}
-            />
-            <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-600">
-              Browse refined essentials with SAR pricing, COD checkout, and
-              clear checkout details.
-            </p>
-          </div>
-
-          <div className="premium-panel mt-8 rounded-2xl p-4 sm:p-5">
-            <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-              <form
-                action="/products"
-                role="search"
-                className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]"
-              >
-                {category ? (
-                  <input type="hidden" name="category" value={category} />
-                ) : null}
-                {sort !== DEFAULT_STOREFRONT_PRODUCT_SORT ? (
-                  <input type="hidden" name="sort" value={sort} />
-                ) : null}
-                <label className="grid gap-2">
-                  <span className="text-sm font-black text-zinc-950">
-                    Search products
-                  </span>
-                  <span className="flex h-12 items-center gap-3 rounded-full border border-stone-300 bg-white px-4 transition focus-within:border-emerald-700">
-                    <Search aria-hidden="true" className="size-4 text-zinc-500" />
-                    <input
-                      name="q"
-                      type="search"
-                      defaultValue={searchQuery}
-                      placeholder="Search perfume, watches, abayas"
-                      className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-zinc-950 outline-none placeholder:text-zinc-500"
-                    />
-                  </span>
-                </label>
-                <button
-                  type="submit"
-                  className="inline-flex h-12 items-center justify-center rounded-full bg-zinc-950 px-6 text-sm font-black text-white transition hover:bg-emerald-800 sm:self-end"
-                >
-                  Search
-                </button>
-              </form>
-
-              <form
-                action="/products"
-                className="grid gap-2 sm:grid-cols-[minmax(190px,1fr)_auto] lg:min-w-[340px]"
-              >
-                {category ? (
-                  <input type="hidden" name="category" value={category} />
-                ) : null}
-                {searchQuery ? (
-                  <input type="hidden" name="q" value={searchQuery} />
-                ) : null}
-                <label className="grid gap-2">
-                  <span className="text-sm font-black text-zinc-950">
-                    Sort
-                  </span>
-                  <span className="flex h-12 items-center gap-3 rounded-full border border-stone-300 bg-white px-4 transition focus-within:border-emerald-700">
-                    <SlidersHorizontal
-                      aria-hidden="true"
-                      className="size-4 text-zinc-500"
-                    />
-                    <select
-                      name="sort"
-                      defaultValue={sort}
-                      className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-zinc-950 outline-none"
-                    >
-                      {SORT_OPTIONS.map((option) => (
-                        <option key={option.value} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
-                  </span>
-                </label>
-                <button
-                  type="submit"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-stone-300 bg-white px-5 text-sm font-black text-zinc-950 transition hover:border-zinc-950 sm:self-end"
-                >
-                  Apply
-                </button>
-              </form>
-            </div>
-          </div>
-
-          <nav
-            aria-label="Product categories"
-            className="mt-8 flex gap-2 overflow-x-auto pb-2"
-          >
-            <CategoryLink
-              href={buildStorefrontProductsHref({
-                query: searchQuery,
-                sort,
-              })}
-              isActive={!category}
-            >
-              All
-            </CategoryLink>
-            {categories.map((item) => (
-              <CategoryLink
-                key={item.id}
-                href={buildStorefrontProductsHref({
-                  category: item.slug,
-                  query: searchQuery,
-                  sort,
-                })}
-                isActive={category === item.slug}
-              >
-                {item.name}
-              </CategoryLink>
-            ))}
-          </nav>
-
-          <div className="mt-8 flex flex-col gap-3 text-sm font-semibold text-zinc-600 sm:flex-row sm:items-center sm:justify-between">
-            <p>{getResultSummary(products.items.length, products.total, searchQuery)}</p>
-            {hasActiveFilters ? (
-              <div className="flex flex-wrap items-center gap-2">
-                {searchQuery ? (
-                  <FilterResetLink
-                    href={buildStorefrontProductsHref({ category, sort })}
-                  >
-                    Search: {searchQuery}
-                  </FilterResetLink>
-                ) : null}
-                {category ? (
-                  <FilterResetLink
+      <main className="store-page">
+        <section className="store-shell py-6">
+          <div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
+            <aside className="hidden lg:block">
+              <div className="market-panel sticky top-36 p-4">
+                <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
+                  Categories
+                </p>
+                <nav aria-label="Product categories" className="mt-3 grid gap-1">
+                  <CategoryLink
                     href={buildStorefrontProductsHref({
                       query: searchQuery,
                       sort,
                     })}
+                    isActive={!category}
                   >
-                    Category: {selectedCategory?.name ?? category}
-                  </FilterResetLink>
+                    All products
+                  </CategoryLink>
+                  {categories.map((item) => (
+                    <CategoryLink
+                      key={item.id}
+                      href={buildStorefrontProductsHref({
+                        category: item.slug,
+                        query: searchQuery,
+                        sort,
+                      })}
+                      isActive={category === item.slug}
+                    >
+                      {item.name}
+                    </CategoryLink>
+                  ))}
+                </nav>
+              </div>
+            </aside>
+
+            <div>
+              <div className="market-panel p-4 sm:p-5">
+                <div className="grid gap-4">
+                  <div>
+                    <p className="editorial-kicker">Catalog</p>
+                    <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+                      {getCatalogTitle({
+                        categoryName: selectedCategory?.name,
+                        query: searchQuery,
+                      })}
+                    </h1>
+                    <p className="mt-2 text-sm font-semibold text-slate-600">
+                      {getResultSummary(products.items.length, products.total, searchQuery)}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+                  <nav
+                    aria-label="Mobile product categories"
+                    className="flex gap-2 overflow-x-auto pb-1 lg:hidden"
+                  >
+                    <CategoryChip
+                      href={buildStorefrontProductsHref({ query: searchQuery, sort })}
+                      isActive={!category}
+                    >
+                      All
+                    </CategoryChip>
+                    {categories.map((item) => (
+                      <CategoryChip
+                        key={item.id}
+                        href={buildStorefrontProductsHref({
+                          category: item.slug,
+                          query: searchQuery,
+                          sort,
+                        })}
+                        isActive={category === item.slug}
+                      >
+                        {item.name}
+                      </CategoryChip>
+                    ))}
+                  </nav>
+
+                  <form
+                    action="/products"
+                    className="grid gap-2 sm:grid-cols-[minmax(190px,1fr)_auto] lg:w-[360px]"
+                  >
+                    {category ? <input type="hidden" name="category" value={category} /> : null}
+                    {searchQuery ? <input type="hidden" name="q" value={searchQuery} /> : null}
+                    <label className="flex h-11 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 transition focus-within:border-teal-700">
+                      <SlidersHorizontal aria-hidden="true" className="size-4 text-slate-500" />
+                      <span className="sr-only">Sort</span>
+                      <select
+                        name="sort"
+                        defaultValue={sort}
+                        className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-slate-950 outline-none"
+                      >
+                        {SORT_OPTIONS.map((option) => (
+                          <option key={option.value} value={option.value}>
+                            {option.label}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <button
+                      type="submit"
+                      className="h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-black text-slate-950 transition hover:border-slate-950"
+                    >
+                      Apply
+                    </button>
+                  </form>
+                </div>
+
+                {hasActiveFilters ? (
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    {searchQuery ? (
+                      <FilterResetLink href={buildStorefrontProductsHref({ category, sort })}>
+                        Search: {searchQuery}
+                      </FilterResetLink>
+                    ) : null}
+                    {category ? (
+                      <FilterResetLink
+                        href={buildStorefrontProductsHref({
+                          query: searchQuery,
+                          sort,
+                        })}
+                      >
+                        Category: {selectedCategory?.name ?? category}
+                      </FilterResetLink>
+                    ) : null}
+                    {sort !== DEFAULT_STOREFRONT_PRODUCT_SORT ? (
+                      <FilterResetLink
+                        href={buildStorefrontProductsHref({
+                          category,
+                          query: searchQuery,
+                        })}
+                      >
+                        Sort: {getSortLabel(sort)}
+                      </FilterResetLink>
+                    ) : null}
+                    <Link href="/products" className="text-sm font-black text-teal-700 underline">
+                      Clear all
+                    </Link>
+                  </div>
                 ) : null}
-                {sort !== DEFAULT_STOREFRONT_PRODUCT_SORT ? (
-                  <FilterResetLink
+              </div>
+
+              {products.items.length > 0 ? (
+                <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+                  {products.items.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      isFavorite={favoriteSlugs.has(product.id)}
+                      returnTo={returnTo}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="market-panel mt-5 p-8 text-center">
+                  <h2 className="text-2xl font-black text-slate-950">
+                    No products found
+                  </h2>
+                  <p className="mt-2 text-slate-600">
+                    Try another search, adjust the category, or browse the full catalog.
+                  </p>
+                  {hasActiveFilters ? (
+                    <Link
+                      href="/products"
+                      className="mt-5 inline-flex h-11 items-center justify-center rounded-xl bg-slate-950 px-5 text-sm font-bold text-white transition hover:bg-teal-700"
+                    >
+                      Browse all products
+                    </Link>
+                  ) : null}
+                </div>
+              )}
+
+              <div className="mt-8 flex items-center justify-center gap-3">
+                {page > 1 ? (
+                  <Link
                     href={buildStorefrontProductsHref({
                       category,
                       query: searchQuery,
+                      sort,
+                      page: page - 1,
                     })}
+                    className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-950"
                   >
-                    Sort: {getSortLabel(sort)}
-                  </FilterResetLink>
+                    Previous
+                  </Link>
                 ) : null}
-                <Link href="/products" className="text-emerald-800 underline">
-                  Clear all
-                </Link>
+                {products.hasNextPage ? (
+                  <Link
+                    href={buildStorefrontProductsHref({
+                      category,
+                      query: searchQuery,
+                      sort,
+                      page: page + 1,
+                    })}
+                    className="rounded-xl bg-slate-950 px-5 py-3 text-sm font-bold text-white"
+                  >
+                    Next page
+                  </Link>
+                ) : null}
               </div>
-            ) : null}
-          </div>
-
-          {products.items.length > 0 ? (
-            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 lg:gap-x-6">
-              {products.items.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  isFavorite={favoriteSlugs.has(product.id)}
-                  returnTo={returnTo}
-                />
-              ))}
             </div>
-          ) : (
-            <div className="premium-panel mt-8 rounded-2xl p-8 text-center">
-              <h2 className="text-2xl font-black text-zinc-950">
-                No products found
-              </h2>
-              <p className="mt-2 text-zinc-600">
-                Try another search, adjust the category, or browse the full
-                catalog.
-              </p>
-              {hasActiveFilters ? (
-                <Link
-                  href="/products"
-                  className="mt-5 inline-flex h-11 items-center justify-center rounded-full bg-zinc-950 px-5 text-sm font-bold text-white transition hover:bg-emerald-800"
-                >
-                  Browse all products
-                </Link>
-              ) : null}
-            </div>
-          )}
-
-          <div className="mt-12 flex items-center justify-center gap-3">
-            {page > 1 ? (
-              <Link
-                href={buildStorefrontProductsHref({
-                  category,
-                  query: searchQuery,
-                  sort,
-                  page: page - 1,
-                })}
-                className="rounded-full border border-zinc-300 bg-white px-5 py-3 text-sm font-bold text-zinc-950"
-              >
-                Previous
-              </Link>
-            ) : null}
-            {products.hasNextPage ? (
-              <Link
-                href={buildStorefrontProductsHref({
-                  category,
-                  query: searchQuery,
-                  sort,
-                  page: page + 1,
-                })}
-                className="rounded-full bg-zinc-950 px-5 py-3 text-sm font-bold text-white"
-              >
-                Next page
-              </Link>
-            ) : null}
           </div>
         </section>
       </main>
@@ -317,7 +299,7 @@ function FilterResetLink({
   return (
     <Link
       href={href}
-      className="inline-flex min-h-9 items-center gap-2 rounded-full border border-stone-300 bg-white/80 px-3 text-xs font-black text-zinc-700 transition hover:border-zinc-950 hover:bg-white"
+      className="inline-flex min-h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-black text-slate-700 transition hover:border-slate-950"
     >
       {children}
       <X aria-hidden="true" className="size-3.5" />
@@ -338,10 +320,34 @@ function CategoryLink({
     <Link
       href={href}
       aria-current={isActive ? "page" : undefined}
-      className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition ${
+      className={`rounded-xl px-3 py-2 text-sm font-bold transition ${
         isActive
-          ? "bg-zinc-950 text-white shadow-[0_14px_30px_-22px_rgba(20,18,15,0.8)]"
-          : "border border-stone-300 bg-white/80 text-zinc-700 hover:border-zinc-950 hover:bg-white"
+          ? "bg-slate-950 text-white"
+          : "text-slate-700 hover:bg-teal-50 hover:text-teal-800"
+      }`}
+    >
+      {children}
+    </Link>
+  );
+}
+
+function CategoryChip({
+  href,
+  isActive,
+  children,
+}: {
+  href: string;
+  isActive: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      aria-current={isActive ? "page" : undefined}
+      className={`whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition ${
+        isActive
+          ? "bg-slate-950 text-white"
+          : "border border-slate-200 bg-white text-slate-700"
       }`}
     >
       {children}

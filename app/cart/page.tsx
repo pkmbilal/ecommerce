@@ -14,7 +14,7 @@ export default function CartPage() {
   return (
     <>
       <SiteHeader />
-      <main className="bg-[#f8f5ef]">
+      <main className="store-page">
         <CartPageClient />
       </main>
     </>

@@ -11,6 +11,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 
 import type { CartItemInput, CartSummary } from "@/lib/cart/types";
@@ -290,30 +291,30 @@ function CartDrawer() {
     return null;
   }
 
-  return (
-    <div className="fixed inset-0 z-50">
+  return createPortal(
+    <div className="fixed inset-0 z-[1100]">
       <button
         type="button"
         aria-label="Close cart"
-        className="absolute inset-0 bg-zinc-950/45"
+        className="absolute inset-0 bg-slate-950/45"
         onClick={closeCart}
       />
       <aside
         aria-label="Shopping cart"
-        className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+        className="absolute right-0 top-0 flex h-dvh w-full max-w-md flex-col bg-white shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-emerald-800">
+            <p className="text-xs font-bold uppercase tracking-wide text-teal-700">
               Your cart
             </p>
-            <h2 className="text-2xl font-black text-zinc-950">Shopping bag</h2>
+            <h2 className="text-2xl font-black text-slate-950">Shopping bag</h2>
           </div>
           <button
             type="button"
             aria-label="Close cart"
             onClick={closeCart}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-zinc-200"
+            className="inline-flex size-10 items-center justify-center rounded-xl border border-slate-200"
           >
             <X aria-hidden="true" className="size-5" />
           </button>
@@ -323,10 +324,10 @@ function CartDrawer() {
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
               <ShoppingBag aria-hidden="true" className="size-10 text-zinc-300" />
-              <h3 className="mt-4 text-xl font-black text-zinc-950">
+              <h3 className="mt-4 text-xl font-black text-slate-950">
                 Your cart is empty
               </h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-600">
+              <p className="mt-2 text-sm leading-6 text-slate-600">
                 Add products to prepare a cash on delivery order.
               </p>
             </div>
@@ -360,10 +361,10 @@ function CartDrawer() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="line-clamp-2 text-sm font-bold text-zinc-950">
+                    <h3 className="line-clamp-2 text-sm font-bold text-slate-950">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-sm font-semibold text-zinc-600">
+                    <p className="mt-1 text-sm font-semibold text-slate-600">
                       {formatSar(item.unitPriceHalalas)}
                     </p>
                     {!item.isAvailable ? (
@@ -372,7 +373,7 @@ function CartDrawer() {
                       </p>
                     ) : null}
                     <div className="mt-3 flex items-center justify-between gap-3">
-                      <div className="flex h-9 items-center rounded-full border border-zinc-200">
+                      <div className="flex h-9 items-center rounded-xl border border-slate-200">
                         <QuantityButton
                           label={`Decrease ${item.title} quantity`}
                           onClick={() =>
@@ -397,7 +398,7 @@ function CartDrawer() {
                         type="button"
                         aria-label={`Remove ${item.title}`}
                         onClick={() => removeItem(item.productId)}
-                        className="inline-flex size-9 items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-100 hover:text-rose-600"
+                        className="inline-flex size-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-rose-600"
                       >
                         <Trash2 aria-hidden="true" className="size-4" />
                       </button>
@@ -409,17 +410,17 @@ function CartDrawer() {
           ) : null}
         </div>
 
-        <div className="border-t border-zinc-200 px-5 py-5">
+        <div className="border-t border-slate-200 px-5 py-5">
           {summary?.issues.length ? (
             <div className="mb-4 rounded-lg bg-rose-50 p-3 text-sm font-semibold text-rose-700">
               Some cart items need attention before checkout.
             </div>
           ) : null}
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-zinc-600">
+            <span className="text-sm font-bold text-slate-600">
               Estimated subtotal
             </span>
-            <span className="text-xl font-black text-zinc-950">
+            <span className="text-xl font-black text-slate-950">
               {formatSar(summary?.estimatedSubtotalHalalas ?? 0)}
             </span>
           </div>
@@ -431,20 +432,21 @@ function CartDrawer() {
           <Link
             href="/cart"
             onClick={closeCart}
-            className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-full bg-zinc-950 px-5 text-sm font-bold text-white transition hover:bg-emerald-800"
+            className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-xl bg-slate-950 px-5 text-sm font-bold text-white transition hover:bg-teal-700"
           >
             View cart
           </Link>
           <Link
             href="/checkout"
             onClick={closeCart}
-            className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-full border border-zinc-950 px-5 text-sm font-bold text-zinc-950 transition hover:border-emerald-800 hover:text-emerald-800"
+            className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-950 px-5 text-sm font-bold text-slate-950 transition hover:border-teal-700 hover:text-teal-700"
           >
             Continue to checkout
           </Link>
         </div>
       </aside>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -462,7 +464,7 @@ function QuantityButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="inline-flex size-9 items-center justify-center rounded-full text-zinc-700 transition hover:bg-zinc-100"
+      className="inline-flex size-9 items-center justify-center rounded-xl text-slate-700 transition hover:bg-slate-100"
     >
       {children}
     </button>

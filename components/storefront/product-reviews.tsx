@@ -46,22 +46,22 @@ export function ProductReviews({
   }
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-      <div className="grid gap-8 border-t border-stone-300/80 pt-10 lg:grid-cols-[0.42fr_0.58fr]">
+    <section className="store-shell pb-10">
+      <div className="grid gap-8 border-t border-slate-200 pt-10 lg:grid-cols-[0.42fr_0.58fr]">
         <div>
           <p className="editorial-kicker">Customer reviews</p>
-          <h2 className="mt-3 text-3xl font-black tracking-tight text-zinc-950">
+          <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-950">
             Reviews for {productTitle}
           </h2>
           <div className="mt-5 flex items-center gap-3">
             <StarRating rating={section.rating} size="lg" />
-            <span className="text-sm font-bold text-zinc-700">
+            <span className="text-sm font-bold text-slate-700">
               {section.reviewCount > 0
                 ? `${section.rating.toFixed(1)} from ${section.reviewCount} review${section.reviewCount === 1 ? "" : "s"}`
                 : "No reviews yet"}
             </span>
           </div>
-          <p className="mt-4 max-w-md text-sm leading-6 text-zinc-600">
+          <p className="mt-4 max-w-md text-sm leading-6 text-slate-600">
             Reviews can be submitted after a cash on delivery order is confirmed,
             out for delivery, or delivered.
           </p>
@@ -88,11 +88,11 @@ export function ProductReviews({
 function ReviewList({ reviews }: { reviews: ProductReview[] }) {
   if (reviews.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-stone-300 bg-white/60 p-6">
-        <h3 className="text-base font-black text-zinc-950">
+      <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-6">
+        <h3 className="text-base font-black text-slate-950">
           No customer reviews yet
         </h3>
-        <p className="mt-2 text-sm leading-6 text-zinc-600">
+        <p className="mt-2 text-sm leading-6 text-slate-600">
           Confirmed customers will be able to share the first review.
         </p>
       </div>
@@ -104,26 +104,26 @@ function ReviewList({ reviews }: { reviews: ProductReview[] }) {
       {reviews.map((review) => (
         <article
           key={review.id}
-          className="rounded-2xl border border-stone-200 bg-white/85 p-5 shadow-[0_18px_50px_-38px_rgba(20,18,15,0.65)]"
+          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_18px_50px_-38px_rgba(20,18,15,0.65)]"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <StarRating rating={review.rating} />
             <time
               dateTime={review.createdAt}
-              className="text-xs font-semibold uppercase tracking-wide text-zinc-500"
+              className="text-xs font-semibold uppercase tracking-wide text-slate-500"
             >
               {new Date(review.createdAt).toLocaleDateString("en-SA")}
             </time>
           </div>
-          <h3 className="mt-3 text-base font-black text-zinc-950">
+          <h3 className="mt-3 text-base font-black text-slate-950">
             {review.title ?? "Customer review"}
           </h3>
           {review.body ? (
-            <p className="mt-2 text-sm leading-6 text-zinc-700">
+            <p className="mt-2 text-sm leading-6 text-slate-700">
               {review.body}
             </p>
           ) : null}
-          <p className="mt-4 text-sm font-bold text-zinc-600">
+          <p className="mt-4 text-sm font-bold text-slate-600">
             {review.authorName}
           </p>
         </article>
@@ -154,13 +154,13 @@ function ReviewForm({
 
   if (!isSignedInCustomer) {
     return (
-      <div className="rounded-2xl border border-stone-200 bg-white/85 p-5">
-        <p className="text-sm font-semibold text-zinc-700">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <p className="text-sm font-semibold text-slate-700">
           Sign in as a customer to review products you have ordered.
         </p>
         <Link
           href={`/login?next=/products/${productSlug}`}
-          className="mt-4 inline-flex h-10 items-center rounded-full bg-zinc-950 px-5 text-sm font-black text-white transition hover:bg-emerald-800"
+          className="mt-4 inline-flex h-10 items-center rounded-xl bg-slate-950 px-5 text-sm font-black text-white transition hover:bg-teal-700"
         >
           Sign in
         </Link>
@@ -170,11 +170,11 @@ function ReviewForm({
 
   if (!canReview) {
     return (
-      <div className="rounded-2xl border border-stone-200 bg-white/85 p-5">
-        <h3 className="text-base font-black text-zinc-950">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <h3 className="text-base font-black text-slate-950">
           Review unlocks after confirmation
         </h3>
-        <p className="mt-2 text-sm leading-6 text-zinc-600">
+        <p className="mt-2 text-sm leading-6 text-slate-600">
           You can review this product when one of your orders containing it is
           confirmed, out for delivery, or delivered.
         </p>
@@ -219,14 +219,14 @@ function ReviewForm({
       action={`/api/products/${productSlug}/reviews`}
       method="post"
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-stone-200 bg-white p-5 shadow-[0_20px_55px_-42px_rgba(20,18,15,0.65)]"
+      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_20px_55px_-42px_rgba(20,18,15,0.65)]"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-base font-black text-zinc-950">
+          <h3 className="text-base font-black text-slate-950">
             {existingReview ? "Update your review" : "Write a review"}
           </h3>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-slate-600">
             Your review publishes immediately.
           </p>
         </div>
@@ -239,10 +239,10 @@ function ReviewForm({
             {[1, 2, 3, 4, 5].map((value) => (
               <label
                 key={value}
-                className={`group grid size-10 cursor-pointer place-items-center rounded-full border transition ${
+                className={`group grid size-10 cursor-pointer place-items-center rounded-xl border transition ${
                   value <= displayRating
                     ? "border-amber-500 bg-amber-50 text-amber-500"
-                    : "border-stone-300 bg-stone-50 text-amber-500 hover:border-amber-500 hover:bg-amber-50"
+                    : "border-slate-200 bg-stone-50 text-amber-500 hover:border-amber-500 hover:bg-amber-50"
                 }`}
                 title={`${value} star${value === 1 ? "" : "s"}`}
                 onMouseEnter={() => setHoverRating(value)}
@@ -258,7 +258,7 @@ function ReviewForm({
                 />
                 <Star
                   aria-hidden="true"
-                  className={`size-5 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-800 ${
+                  className={`size-5 peer-focus-visible:ring-2 peer-focus-visible:ring-teal-700 ${
                     value <= displayRating ? "fill-current" : "fill-none"
                   }`}
                 />
@@ -283,7 +283,7 @@ function ReviewForm({
             maxLength={120}
             placeholder="Great fit and fast confirmation"
             disabled={isSubmitting}
-            className="h-11 rounded-xl border border-stone-300 bg-white px-4 text-sm font-semibold text-zinc-950 outline-none transition focus:border-emerald-700 focus:ring-3 focus:ring-emerald-800/10 disabled:cursor-not-allowed disabled:bg-stone-100"
+            className="h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-950 outline-none transition focus:border-teal-700 focus:ring-3 focus:ring-teal-700/10 disabled:cursor-not-allowed disabled:bg-stone-100"
           />
         </label>
         <label className="grid gap-2 text-sm font-bold text-zinc-800">
@@ -295,14 +295,14 @@ function ReviewForm({
             rows={4}
             placeholder="Share details about quality, fit, delivery, or packaging."
             disabled={isSubmitting}
-            className="resize-y rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold leading-6 text-zinc-950 outline-none transition focus:border-emerald-700 focus:ring-3 focus:ring-emerald-800/10 disabled:cursor-not-allowed disabled:bg-stone-100"
+            className="resize-y rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold leading-6 text-slate-950 outline-none transition focus:border-teal-700 focus:ring-3 focus:ring-teal-700/10 disabled:cursor-not-allowed disabled:bg-stone-100"
           />
         </label>
       </div>
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-5 h-11 rounded-full bg-emerald-800 px-6 text-sm font-black text-white transition hover:bg-zinc-950 disabled:cursor-not-allowed disabled:bg-zinc-400"
+        className="mt-5 h-11 rounded-full bg-teal-700 px-6 text-sm font-black text-white transition hover:bg-slate-950 disabled:cursor-not-allowed disabled:bg-slate-400"
       >
         {isSubmitting
           ? "Saving..."
@@ -362,7 +362,7 @@ function ReviewStatusMessage({ status }: { status?: string }) {
       className={`rounded-xl px-4 py-3 text-sm font-bold ${
         isError
           ? "bg-rose-50 text-rose-800"
-          : "bg-emerald-50 text-emerald-800"
+          : "bg-teal-50 text-teal-800"
       }`}
     >
       {statusText}
@@ -392,3 +392,4 @@ function getReviewStatusText(status: string) {
       return "We could not save your review. Check your order status and try again.";
   }
 }
+

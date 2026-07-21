@@ -78,16 +78,14 @@ export function CartPageClient() {
   }, [cartKey, isServerCart, items]);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 rounded-[1.75rem] border border-stone-200 bg-white/65 p-5 shadow-[0_24px_70px_-54px_rgba(20,18,15,0.75)] sm:flex-row sm:items-end sm:justify-between sm:p-8">
+    <section className="store-shell py-6">
+      <div className="market-panel flex flex-col gap-4 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-6">
         <div>
-          <p className="editorial-kicker">
-            Shopping cart
-          </p>
-          <h1 className="mt-3 text-4xl font-black tracking-tight text-zinc-950 sm:text-5xl">
-            Review your bag
+          <p className="editorial-kicker">Shopping cart</p>
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+            Checkout lane
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-8 text-zinc-700">
+          <p className="mt-3 max-w-2xl text-sm font-semibold leading-7 text-slate-600">
             Confirm quantities before checkout. Sign in is required before COD
             order creation, and final SAR totals, VAT, delivery, and stock are
             recalculated on the server.
@@ -97,7 +95,7 @@ export function CartPageClient() {
           <button
             type="button"
             onClick={clearCart}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-stone-300 bg-white/80 px-5 text-sm font-bold text-zinc-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-bold text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
           >
             <Trash2 aria-hidden="true" className="size-4" />
             Clear cart
@@ -106,7 +104,7 @@ export function CartPageClient() {
       </div>
 
       {!isLoaded ? (
-        <div className="premium-panel mt-10 rounded-2xl p-8">
+        <div className="market-panel mt-6 p-8">
           <div className="h-8 w-44 animate-pulse rounded bg-zinc-100" />
           <div className="mt-6 space-y-4">
             <div className="h-28 animate-pulse rounded-lg bg-zinc-100" />
@@ -116,17 +114,17 @@ export function CartPageClient() {
       ) : null}
 
       {isLoaded && items.length === 0 ? (
-        <div className="premium-panel mt-10 rounded-2xl p-8 text-center">
+        <div className="market-panel mt-6 p-8 text-center">
           <ShoppingBag aria-hidden="true" className="mx-auto size-11 text-zinc-300" />
-          <h2 className="mt-4 text-2xl font-black text-zinc-950">
+          <h2 className="mt-4 text-2xl font-black text-slate-950">
             Your cart is empty
           </h2>
-          <p className="mt-2 text-zinc-600">
+          <p className="mt-2 text-slate-600">
             Add products to prepare your cash on delivery order.
           </p>
           <Link
             href="/products"
-            className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-zinc-950 px-5 text-sm font-bold text-white transition hover:bg-emerald-800"
+            className="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-slate-950 px-5 text-sm font-bold text-white transition hover:bg-teal-700"
           >
             Browse products
           </Link>
@@ -134,8 +132,8 @@ export function CartPageClient() {
       ) : null}
 
       {isLoaded && items.length > 0 ? (
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
-          <div className="premium-panel overflow-hidden rounded-2xl">
+        <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="market-panel overflow-hidden">
             {isSummaryLoading ? (
               <div className="space-y-4 p-5 sm:p-6">
                 {items.map((item) => (
@@ -148,13 +146,13 @@ export function CartPageClient() {
             ) : null}
 
             {!isSummaryLoading && summary ? (
-              <div className="divide-y divide-zinc-200">
+              <div className="divide-y divide-slate-200">
                 {summary.items.map((item) => (
                   <article
                     key={item.productId}
-                    className="grid gap-4 p-5 sm:grid-cols-[112px_minmax(0,1fr)_auto] sm:p-6"
+                    className="grid gap-4 p-4 sm:grid-cols-[96px_minmax(0,1fr)_auto] sm:p-5"
                   >
-                    <div className="relative aspect-square w-28 overflow-hidden rounded-2xl bg-zinc-100">
+                    <div className="relative aspect-square w-24 overflow-hidden rounded-xl bg-slate-100">
                       <Image
                         src={item.imageUrl}
                         alt={item.imageAlt}
@@ -164,10 +162,10 @@ export function CartPageClient() {
                       />
                     </div>
                     <div className="min-w-0">
-                      <h2 className="line-clamp-2 text-lg font-black text-zinc-950">
+                      <h2 className="line-clamp-2 text-base font-black text-slate-950">
                         {item.title}
                       </h2>
-                      <p className="mt-2 text-sm font-semibold text-zinc-600">
+                      <p className="mt-2 text-sm font-semibold text-slate-600">
                         {formatSar(item.unitPriceHalalas)} each
                       </p>
                       {!item.isAvailable ? (
@@ -178,11 +176,11 @@ export function CartPageClient() {
                       ) : null}
                     </div>
                     <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
-                      <p className="text-lg font-black text-zinc-950">
+                      <p className="text-lg font-black text-slate-950">
                         {formatSar(item.lineSubtotalHalalas)}
                       </p>
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 items-center rounded-full border border-zinc-200">
+                        <div className="flex h-10 items-center rounded-xl border border-slate-200">
                           <QuantityButton
                             label={`Decrease ${item.title} quantity`}
                             onClick={() =>
@@ -207,7 +205,7 @@ export function CartPageClient() {
                           type="button"
                           aria-label={`Remove ${item.title}`}
                           onClick={() => removeItem(item.productId)}
-                          className="inline-flex size-10 items-center justify-center rounded-full text-zinc-500 transition hover:bg-rose-50 hover:text-rose-700"
+                          className="inline-flex size-10 items-center justify-center rounded-xl text-slate-500 transition hover:bg-rose-50 hover:text-rose-700"
                         >
                           <Trash2 aria-hidden="true" className="size-4" />
                         </button>
@@ -219,11 +217,9 @@ export function CartPageClient() {
             ) : null}
           </div>
 
-          <aside className="premium-panel h-fit rounded-2xl p-5 sm:p-6 lg:sticky lg:top-32">
-            <p className="editorial-kicker">
-              COD order
-            </p>
-            <h2 className="mt-2 text-2xl font-black text-zinc-950">
+          <aside className="market-panel h-fit p-5 sm:p-6 lg:sticky lg:top-36">
+            <p className="editorial-kicker">COD order</p>
+            <h2 className="mt-2 text-2xl font-black text-slate-950">
               Cart summary
             </h2>
             {summary?.issues.length ? (
@@ -231,7 +227,7 @@ export function CartPageClient() {
                 {summary.issues[0].message}
               </div>
             ) : null}
-            <div className="mt-6 space-y-3 border-t border-zinc-200 pt-5 text-sm font-semibold">
+            <div className="mt-6 space-y-3 border-t border-slate-200 pt-5 text-sm font-semibold">
               <SummaryRow
                 label="Subtotal"
                 value={formatSar(summary?.estimatedSubtotalHalalas ?? 0)}
@@ -249,13 +245,13 @@ export function CartPageClient() {
             </div>
             <Link
               href="/checkout"
-              className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-zinc-950 px-5 text-sm font-bold text-white transition hover:bg-emerald-800"
+              className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl bg-slate-950 px-5 text-sm font-bold text-white transition hover:bg-teal-700"
             >
               Continue to checkout
             </Link>
             <Link
               href="/products"
-              className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-full border border-zinc-200 px-5 text-sm font-bold text-zinc-700 transition hover:border-zinc-950 hover:text-zinc-950"
+              className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-200 px-5 text-sm font-bold text-slate-700 transition hover:border-slate-950 hover:text-slate-950"
             >
               Keep shopping
             </Link>
@@ -280,7 +276,7 @@ function QuantityButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="inline-flex size-10 items-center justify-center rounded-full text-zinc-700 transition hover:bg-zinc-100"
+      className="inline-flex size-10 items-center justify-center rounded-xl text-slate-700 transition hover:bg-slate-100"
     >
       {children}
     </button>
@@ -298,10 +294,10 @@ function SummaryRow({
 }) {
   return (
     <div className="flex items-center justify-between gap-4">
-      <span className={strong ? "text-zinc-950" : "text-zinc-600"}>
+      <span className={strong ? "text-slate-950" : "text-slate-600"}>
         {label}
       </span>
-      <span className={strong ? "text-lg font-black text-zinc-950" : "text-zinc-950"}>
+      <span className={strong ? "text-lg font-black text-slate-950" : "text-slate-950"}>
         {value}
       </span>
     </div>

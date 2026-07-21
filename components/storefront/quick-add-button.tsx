@@ -22,7 +22,7 @@ export function QuickAddButton({ productTitle, productId }: QuickAddButtonProps)
         addItem(productId);
         setAdded(true);
       }}
-      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-4 text-sm font-bold text-white shadow-[0_14px_30px_-22px_rgba(20,18,15,0.8)] transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"
+      className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-3 text-sm font-bold text-white shadow-[0_14px_30px_-24px_rgba(15,23,42,0.75)] transition hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
     >
       <ShoppingBag aria-hidden="true" className="size-4" />
       {added ? "Added" : "Quick add"}

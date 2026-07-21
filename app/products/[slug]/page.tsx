@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 
-import { QuickAddButton } from "@/components/storefront/quick-add-button";
 import { FavoriteProductButton } from "@/components/storefront/favorite-product-button";
 import { ProductReviews } from "@/components/storefront/product-reviews";
+import { QuickAddButton } from "@/components/storefront/quick-add-button";
 import { SiteHeader } from "@/components/storefront/site-header";
 import { getCurrentProfile } from "@/lib/admin/auth";
 import { getFavoriteProductSlugs } from "@/lib/customer/account";
@@ -86,54 +87,53 @@ export default async function ProductDetailPage({
   return (
     <>
       <SiteHeader />
-      <main className="bg-[#f8f5ef]">
-        <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <main className="store-page">
+        <section className="store-shell py-6">
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white/80 px-4 py-2 text-sm font-bold text-zinc-700 transition hover:border-zinc-950 hover:text-zinc-950"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-slate-950 hover:text-slate-950"
           >
             <ArrowLeft aria-hidden="true" className="size-4" />
-            Back to products
+            Back to catalog
           </Link>
 
-          <div className="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="grid gap-4 sm:grid-cols-[1fr_0.28fr]">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-zinc-200 shadow-[0_38px_90px_-50px_rgba(20,18,15,0.95)] ring-1 ring-stone-200/70">
+          <div className="mt-5 grid gap-5 lg:grid-cols-[96px_minmax(0,1fr)_390px]">
+            <div className="order-2 grid grid-cols-4 gap-3 lg:order-1 lg:grid-cols-1">
+              {product.images.slice(0, 4).map((image) => (
+                <div
+                  key={image.url}
+                  className="relative aspect-square overflow-hidden rounded-xl border border-slate-200 bg-white"
+                >
+                  <Image
+                    src={image.url}
+                    alt={image.alt}
+                    fill
+                    sizes="96px"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="order-1 lg:order-2">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-slate-200 shadow-[0_30px_80px_-60px_rgba(15,23,42,0.75)] lg:aspect-[5/6]">
                 <Image
                   src={primaryImage.url}
                   alt={primaryImage.alt}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 52vw"
+                  sizes="(max-width: 1024px) 100vw, 48vw"
                   className="object-cover"
                 />
               </div>
-              <div className="grid grid-cols-3 gap-3 sm:grid-cols-1">
-                {product.images.slice(0, 3).map((image) => (
-                  <div
-                    key={image.url}
-                    className="relative aspect-square overflow-hidden rounded-2xl bg-zinc-200 shadow-[0_18px_45px_-34px_rgba(20,18,15,0.75)] ring-1 ring-stone-200/70"
-                  >
-                    <Image
-                      src={image.url}
-                      alt={image.alt}
-                      fill
-                      sizes="(max-width: 640px) 30vw, 12vw"
-                      className="object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
             </div>
 
-            <div className="flex flex-col justify-center">
-              <p className="editorial-kicker">
-                {product.category}
-              </p>
-              <h1 className="mt-3 text-4xl font-black tracking-tight text-zinc-950 sm:text-5xl">
+            <aside className="order-3 market-panel h-fit p-5 lg:sticky lg:top-36">
+              <p className="editorial-kicker">{product.category}</p>
+              <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
                 {product.title}
               </h1>
-              <div className="mt-5 flex items-center gap-3 text-sm text-zinc-600">
+              <div className="mt-4 flex items-center gap-3 text-sm text-slate-600">
                 <span className="flex items-center gap-0.5 text-amber-500">
                   {Array.from({ length: 5 }, (_, index) => (
                     <Star
@@ -152,29 +152,34 @@ export default async function ProductDetailPage({
                 </span>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <span className="text-3xl font-black tracking-tight text-zinc-950">
-                  {formatSar(product.priceHalalas)}
-                </span>
-                {product.compareAtPriceHalalas ? (
-                  <span className="text-lg font-semibold text-zinc-400 line-through">
-                    {formatSar(product.compareAtPriceHalalas)}
+              <div className="mt-5 rounded-2xl bg-slate-50 p-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="text-3xl font-black tracking-tight text-slate-950">
+                    {formatSar(product.priceHalalas)}
                   </span>
-                ) : null}
-                {discount ? (
-                  <span className="rounded-full bg-rose-700 px-3 py-1 text-sm font-black text-white">
-                    -{discount}%
-                  </span>
-                ) : null}
+                  {product.compareAtPriceHalalas ? (
+                    <span className="text-lg font-semibold text-slate-400 line-through">
+                      {formatSar(product.compareAtPriceHalalas)}
+                    </span>
+                  ) : null}
+                  {discount ? (
+                    <span className="rounded-lg bg-amber-300 px-3 py-1 text-sm font-black text-slate-950">
+                      -{discount}%
+                    </span>
+                  ) : null}
+                </div>
+                <p className="mt-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+                  VAT-ready. Final totals checked at COD checkout.
+                </p>
               </div>
 
               {product.description ? (
-                <p className="mt-6 max-w-xl text-base leading-8 text-zinc-700">
+                <p className="mt-5 text-sm font-semibold leading-7 text-slate-600">
                   {product.description}
                 </p>
               ) : null}
 
-              <div className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
+              <div className="mt-5 grid gap-3">
                 <QuickAddButton
                   productId={product.id}
                   productTitle={product.title}
@@ -186,36 +191,52 @@ export default async function ProductDetailPage({
                 />
               </div>
 
-              <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                <div className="premium-panel rounded-2xl p-4">
-                  <Truck aria-hidden="true" className="size-5 text-emerald-800" />
-                  <p className="mt-3 text-sm font-bold text-zinc-950">
-                    Cash on delivery
-                  </p>
-                  <p className="mt-1 text-sm text-zinc-600">
-                    COD available across Saudi Arabia.
-                  </p>
-                </div>
-                <div className="premium-panel rounded-2xl p-4">
-                  <ShieldCheck
-                    aria-hidden="true"
-                    className="size-5 text-emerald-800"
-                  />
-                  <p className="mt-3 text-sm font-bold text-zinc-950">
-                    Trusted totals
-                  </p>
-                  <p className="mt-1 text-sm text-zinc-600">
-                    Final totals are recalculated server-side at checkout.
-                  </p>
-                </div>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                <TrustCue
+                  icon={<Truck aria-hidden="true" className="size-5 text-teal-700" />}
+                  title="Cash on delivery"
+                  text="COD available across Saudi Arabia."
+                />
+                <TrustCue
+                  icon={<ShieldCheck aria-hidden="true" className="size-5 text-teal-700" />}
+                  title="Clear checkout total"
+                  text="Review product, VAT, and delivery estimates before confirming."
+                />
               </div>
 
-              <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-zinc-500">
+              <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-slate-500">
                 SKU {product.sku}
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <section className="store-shell pb-10">
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+            <div className="market-panel p-5">
+              <p className="editorial-kicker">Product details</p>
+              <h2 className="mt-2 text-2xl font-black text-slate-950">
+                Delivery-ready product information
+              </h2>
+              <p className="mt-3 text-sm font-semibold leading-7 text-slate-600">
+                This item uses SAR pricing and a checkout flow that recalculates
+                VAT, delivery fees, stock, and order totals on the server before
+                COD order creation.
+              </p>
+            </div>
+            <div className="market-panel p-5">
+              <p className="editorial-kicker">Checkout</p>
+              <h2 className="mt-2 text-2xl font-black text-slate-950">
+                COD only for V1
+              </h2>
+              <p className="mt-3 text-sm font-semibold leading-7 text-slate-600">
+                No card, wallet, payment gateway, or webhook flow is used for
+                this storefront version.
               </p>
             </div>
           </div>
         </section>
+
         <ProductReviews
           productSlug={product.slug}
           productTitle={product.title}
@@ -228,6 +249,24 @@ export default async function ProductDetailPage({
         />
       </main>
     </>
+  );
+}
+
+function TrustCue({
+  icon,
+  title,
+  text,
+}: {
+  icon: ReactNode;
+  title: string;
+  text: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+      {icon}
+      <p className="mt-3 text-sm font-black text-slate-950">{title}</p>
+      <p className="mt-1 text-sm leading-6 text-slate-600">{text}</p>
+    </div>
   );
 }
 
